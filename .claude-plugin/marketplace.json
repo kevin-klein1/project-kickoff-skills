@@ -1,13 +1,13 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "kev-skills",
-  "description": "Claude Code plugins for starting client web projects.",
+  "name": "project-kickoff-skills",
+  "description": "Start client web projects: Linear project setup, then repo setup for the chosen stack.",
   "owner": { "name": "Kevin Klein" },
   "plugins": [
     {
       "name": "kickoff",
-      "source": "./plugins/kickoff",
-      "description": "Start new client projects: Linear project setup, then repo setup for the chosen stack.",
+      "source": "./",
+      "description": "Start new client projects: Linear project setup (any stack), then repo setup for Sanity + Next.js.",
       "author": { "name": "Kevin Klein" },
       "category": "productivity"
     }

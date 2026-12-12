@@ -14,6 +14,10 @@ Personal details (owners and their GitHub, Linear and Sanity accounts, template 
 
 Template: the `sanity-next` entry in the settings file (a local clone and its remote). The skill copies the local clone after updating it, so the template doesn't need to be a GitHub template repo.
 
+If the settings file has no template yet:
+- **The user has a template URL but no local copy:** ask where to keep it (suggest `~/Code/templates/<repo name>`), `git clone` it there, and record both the path and the URL.
+- **The user has no template:** explain what these steps expect (below) and offer Sanity's official starter, `https://github.com/sanity-io/sanity-template-nextjs-clean`, which has that layout. Clone it as above. Its setup may differ in places (for example, no Studio deploy workflow): follow its README where it does.
+
 These steps are written for a Turborepo template with `frontend/` (Next.js) and `studio/` (Sanity) workspaces, `.env.example` files in each, and a GitHub Action that deploys the Studio. The template's own README is the source of truth for what it needs: if it disagrees with this skill, follow the README and tell the user.
 
 ## Ground rules
@@ -124,7 +128,7 @@ Every check must pass. Report each result:
    - **Links:** the repo URL, the Sanity project ID with its sanity.io/manage link, and the Studio URL.
    - **Decisions:** add the template SHA and the Sanity org, plus anything decided during setup.
 3. Commit and push PROJECT.md.
-4. Linear: find the project's "Repo setup" issue. Add a comment listing the repo, the Sanity project and the Studio URL, and mark it Done.
+4. Linear (skip if there's no Linear project in PROJECT.md or the Linear tools aren't available): find the project's "Repo setup" issue. Add a comment listing the repo, the Sanity project and the Studio URL, and mark it Done.
 
 ## 11. Report
 

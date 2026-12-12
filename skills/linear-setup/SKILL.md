@@ -30,7 +30,7 @@ Keep the documents where the user put them. **Never copy the SOW or contract int
 
 ## 2. Confirm the Linear workspace and owner
 
-1. Call Linear `whoami` and `get_workspace` to see which workspace the connector is signed in to, then `list_teams`.
+1. If the Linear tools aren't available, stop: the user needs to connect the Linear connector in Claude (Settings → Connectors) and start a new session. Otherwise call Linear `whoami` and `get_workspace` to see which workspace the connector is signed in to, then `list_teams`.
 2. Ask who the project is for, offering the owners from the settings file with the default owner first.
 3. If the connected workspace doesn't match the owner, stop. The Linear connector is signed in to one workspace at a time, so the user has to reconnect it to the right workspace (Settings → Connectors in Claude) and run the skill again.
 4. Confirm the team the project goes in.

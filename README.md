@@ -1,40 +1,64 @@
-# agent-skills
+# project-kickoff-skills
 
-Claude Code plugins by Kevin Klein for starting client web projects.
+A Claude Code plugin that takes a new client web project from signed contract to a running repo.
 
-## Plugins
+- **`/kickoff:linear-setup`** turns your Statement of Work and meeting notes into a Linear project with milestones and issues. Works for any tech stack.
+- **`/kickoff:sanity-next-setup`** turns your Sanity + Next.js template into a private GitHub repo with its own Sanity project, deployed Studio and verified local dev.
 
-### kickoff
-
-Takes a new client project from signed contract to a running repo.
-
-- **`/kickoff:linear-setup`**: reads the Statement of Work, meeting notes and call transcripts, asks only what they don't answer, and sets up the project in Linear: the project, a project brief, milestones and issues. You approve the plan before anything is created. It finishes by writing a short `PROJECT.md` that points future Claude sessions at the live Linear project, so whatever you change in Linear stays the source of truth. Works for any tech stack.
-- **`/kickoff:sanity-next-setup`**: turns your Sanity + Next.js template into a new private GitHub repo. It creates or connects the Sanity project with the Sanity CLI, fills the env files, deploys the Studio, sets up the Studio's auto-deploy, and checks that everything runs locally before closing the Linear "Repo setup" issue.
-
-Claude also offers these skills on its own when you mention starting a new project.
-
-**Needs:** the Linear connector in Claude, the GitHub CLI (`gh`), Node and npm. The repo skill also uses the Sanity CLI (`npx sanity`).
+Run them in that order, or use either one on its own. Claude also offers them when you mention starting a new project.
 
 ## Install
 
 In Claude Code:
 
 ```
-/plugin marketplace add kevin-klein1/agent-skills
-/plugin install kickoff@kev-skills
+/plugin marketplace add kevin-klein1/project-kickoff-skills
+/plugin install kickoff@project-kickoff-skills
 ```
+
+## `/kickoff:linear-setup`
+
+1. Asks for the SOW, plus any meeting notes, call transcripts or briefs, and reads them all.
+2. Checks which Linear workspace and teams it can see, and who the project is for.
+3. Asks only what the documents don't answer: stack, timeline, team.
+4. Drafts the project, milestones and issues for you to approve. **Nothing is created in Linear until you approve it.**
+5. Creates the project, a "Project brief" document, the milestones and the issues. "Repo setup" is always the first issue.
+6. Writes `PROJECT.md`, plus a `CLAUDE.md` that loads it in every new session.
+
+`PROJECT.md` holds only links, the stack and setup decisions. Issues, milestones and scope stay in Linear, so edits you make there are what the next session reads. The SOW never gets copied into the project folder.
+
+## `/kickoff:sanity-next-setup`
+
+1. Pulls the latest version of your template and copies it without its git history.
+2. Renames it to the project and creates a private GitHub repo.
+3. Creates or connects the Sanity project with the Sanity CLI: dataset, CORS origins, tokens, env files.
+4. Deploys the Studio and sets up its auto-deploy GitHub Action.
+5. Checks that type-check, lint and both dev servers pass.
+6. Records the links in `PROJECT.md` and closes the Linear "Repo setup" issue.
+
+It asks before each step that creates something outside your machine, and never shows secrets in chat. It doesn't build frontend features or set up hosting.
+
+**Template:** the steps fit a Turborepo template with `frontend/` (Next.js) and `studio/` (Sanity) workspaces and an `.env.example` in each. Point it at your own template, or let it use Sanity's [official Next.js starter](https://github.com/sanity-io/sanity-template-nextjs-clean). Where your template's README differs, the skill follows the README.
+
+## Requirements
+
+- The Linear connector in Claude (for `linear-setup`)
+- GitHub CLI (`gh`), signed in
+- Node and npm; the Sanity CLI runs through `npx sanity`
 
 ## Settings
 
-Your own details (GitHub accounts, Linear workspaces, Sanity orgs, where your template lives) aren't in the plugin. The first run asks for them and saves them to `~/.claude/kickoff/config.md`. See [settings-example.md](plugins/kickoff/skills/linear-setup/settings-example.md) for the format.
+Your accounts (GitHub, Linear workspace, Sanity org for each client or agency you work under) and your template's location aren't stored in the plugin. The first run asks for them and saves them to `~/.claude/kickoff/config.md` on your machine. Format: [settings-example.md](skills/linear-setup/settings-example.md).
 
 ## Working on the skills
 
-Edit the files in `plugins/kickoff/skills/`, then bump `version` in `plugins/kickoff/.claude-plugin/plugin.json`. To try changes without installing, run `claude --plugin-dir ./plugins/kickoff` from this folder.
-
-To update an installed copy:
+Edit the files in `skills/`, then bump `version` in `.claude-plugin/plugin.json`. To try changes without installing, run `claude --plugin-dir .` from this folder. To update an installed copy:
 
 ```
-/plugin marketplace update kev-skills
-/plugin update kickoff@kev-skills
+/plugin marketplace update project-kickoff-skills
+/plugin update kickoff@project-kickoff-skills
 ```
+
+## License
+
+MIT
