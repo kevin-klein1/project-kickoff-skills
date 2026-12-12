@@ -1,0 +1,12 @@
+{
+  "name": "kev-skills",
+  "description": "Kevin Klein's Claude Code plugins.",
+  "owner": { "name": "Kevin Klein" },
+  "plugins": [
+    {
+      "name": "kickoff",
+      "source": "./plugins/kickoff",
+      "description": "Start new client projects: Linear project setup, then repo setup for the chosen stack."
+    }
+  ]
+}
