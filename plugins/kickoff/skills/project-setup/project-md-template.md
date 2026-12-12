@@ -23,7 +23,7 @@ If this file and Linear disagree, Linear wins. Fix this file.
 
 ## Client
 
-<Client name, location>. Owner: <Kevin | Joyful Talk>.
+<Client name, location>. Owner: <owner from settings>.
 
 ## Stack
 

@@ -1,6 +1,6 @@
 {
   "name": "kev-skills",
-  "description": "Kevin Klein's Claude Code plugins.",
+  "description": "Claude Code plugins for starting client web projects.",
   "owner": { "name": "Kevin Klein" },
   "plugins": [
     {

@@ -10,6 +10,10 @@ Goal: turn the contract and notes into a Linear project the team can work from, 
 
 This skill does **not** create the repo or write code. When it finishes, hand off to the repo setup skill for the stack.
 
+## Settings
+
+Personal details (owners and their GitHub, Linear and Sanity accounts, template locations) live in `~/.claude/kickoff/config.md`, not in this skill. Read it first. If it's missing, ask the user for the details and write it, following [settings-example.md](settings-example.md). When the user gives a value it says "ask" for, record it there.
+
 ## 0. Check for an earlier run
 
 Look for `PROJECT.md` in the current folder. If it exists, this project was already set up: read it, tell the user what's there, and ask whether to update it or stop. Don't create a second Linear project.
@@ -27,7 +31,7 @@ Keep the documents where the user put them. **Never copy the SOW or contract int
 ## 2. Confirm the Linear workspace and owner
 
 1. Call Linear `whoami` and `get_workspace` to see which workspace the connector is signed in to, then `list_teams`.
-2. Ask who the project is for. **Default: Kevin's own work.** The other common owner is Joyful Talk (agency work).
+2. Ask who the project is for, offering the owners from the settings file with the default owner first.
 3. If the connected workspace doesn't match the owner, stop. The Linear connector is signed in to one workspace at a time, so the user has to reconnect it to the right workspace (Settings → Connectors in Claude) and run the skill again.
 4. Confirm the team the project goes in.
 

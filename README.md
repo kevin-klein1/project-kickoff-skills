@@ -13,7 +13,7 @@ Kevin's Claude Code plugins. This folder is a local **marketplace**: a list of p
 In Claude Code:
 
 ```
-/plugin marketplace add /Users/kevinklein/Desktop/Code/agent_skills
+/plugin marketplace add kevin-klein1/agent_skills
 /plugin install kickoff@kev-skills
 ```
 
@@ -28,4 +28,4 @@ Edit the files here, then refresh the installed copy:
 
 Restart Claude Code. Bump `version` in `plugins/kickoff/.claude-plugin/plugin.json` when you change a skill.
 
-To try changes without installing: `claude --plugin-dir /Users/kevinklein/Desktop/Code/agent_skills/plugins/kickoff`
+To try changes without installing: `claude --plugin-dir ./plugins/kickoff` (from this folder)

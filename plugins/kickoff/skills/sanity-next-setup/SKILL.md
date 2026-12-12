@@ -1,6 +1,6 @@
 ---
 name: sanity-next-setup
-description: Set up the repo for a new Sanity + Next.js project from the Sanity 2027 template. Copies the template, creates a private GitHub repo, creates or connects the Sanity project with the Sanity CLI, fills the env files, deploys the Studio, and checks that everything runs locally. Use after /kickoff:project-setup when the stack is Sanity + Next.js, or when the user asks to set up, scaffold or start a new Sanity/Next.js site repo. It doesn't build frontend features or set up hosting (that's a separate deploy step).
+description: Set up the repo for a new Sanity + Next.js project from your Sanity + Next.js template. Copies the template, creates a private GitHub repo, creates or connects the Sanity project with the Sanity CLI, fills the env files, deploys the Studio, and checks that everything runs locally. Use after /kickoff:project-setup when the stack is Sanity + Next.js, or when the user asks to set up, scaffold or start a new Sanity/Next.js site repo. It doesn't build frontend features or set up hosting (that's a separate deploy step).
 argument-hint: "[repo name]"
 ---
 
@@ -8,11 +8,13 @@ argument-hint: "[repo name]"
 
 Goal: a private GitHub repo, made from the current template, connected to its own Sanity project, running locally, with the Studio deployed. **No frontend features**: stop once the template runs against the new project.
 
-Template:
-- Local: `$HOME/Desktop/Code/Work/Joyful Talk/Sanity 2027 template/next-sanity-2027`
-- Remote: `meredithlampe/next-sanity-2027`, branch `main`. It's not a GitHub template repo, so copy it locally rather than using "Use this template".
+## Settings
 
-The template's own README ("Starting a new project from it") is the source of truth for what it needs. If it disagrees with this skill, follow the README and tell the user.
+Personal details (owners and their GitHub, Linear and Sanity accounts, template locations) live in `~/.claude/kickoff/config.md`, not in this skill. Read it first. If it's missing, ask the user for the details and write it, following [settings-example.md](../project-setup/settings-example.md). When the user gives a value it says "ask" for, record it there.
+
+Template: the `sanity-next` entry in the settings file (a local clone and its remote). The skill copies the local clone after updating it, so the template doesn't need to be a GitHub template repo.
+
+These steps are written for a Turborepo template with `frontend/` (Next.js) and `studio/` (Sanity) workspaces, `.env.example` files in each, and a GitHub Action that deploys the Studio. The template's own README is the source of truth for what it needs: if it disagrees with this skill, follow the README and tell the user.
 
 ## Ground rules
 
@@ -23,9 +25,9 @@ The template's own README ("Starting a new project from it") is the source of tr
 
 ## 0. Preflight
 
-1. Read `PROJECT.md` in the project folder if it exists: client name, owner (Kevin or Joyful Talk), Linear project.
+1. Read `PROJECT.md` in the project folder if it exists: client name, owner, Linear project.
 2. Check the tools and report anything missing:
-   - `gh auth status`: which account is active (Kevin's is `kevin-klein1`)
+   - `gh auth status`: which account is active, and that it can create repos for the owner's GitHub account
    - `node -v`: the template's CI uses Node 22
    - `npm -v`
    - `npx sanity --version`
@@ -35,9 +37,9 @@ The template's own README ("Starting a new project from it") is the source of tr
 
 Suggest defaults from PROJECT.md and confirm them:
 - **Project folder:** the current folder if it's empty or holds only `PROJECT.md`/`CLAUDE.md`. Otherwise ask.
-- **Repo name:** kebab-case client name, e.g. `van-laer`.
-- **GitHub owner:** `kevin-klein1` by default. For Joyful Talk work, ask which org.
-- **Sanity:** new project (default) or an existing one. Also the Sanity org (personal or Joyful Talk) and dataset name (`production`).
+- **Repo name:** kebab-case client name, e.g. `acme-studio`.
+- **GitHub owner:** the owner's GitHub account or org from the settings file.
+- **Sanity:** new project (default) or an existing one. Also the Sanity org (the owner's, from the settings file) and dataset name (`production`).
 - **Studio host:** `<repo-name>`, which deploys to `https://<repo-name>.sanity.studio`.
 
 ## 2. Copy the template
@@ -62,7 +64,7 @@ Don't touch brand, fonts, palette or sections. That's frontend work.
 ## 4. Git and GitHub
 
 1. Check `.gitignore` ignores `.env` and `.env.*` (the template does).
-2. `git init -b main`, then make the first commit: `Start from next-sanity-2027 template (<sha>)`.
+2. `git init -b main`, then make the first commit: `Start from <template repo name> template (<sha>)`.
 3. After confirming, create the repo and push: `gh repo create <owner>/<repo> --private --source=. --remote=origin --push`.
 4. Verify:
    - `gh repo view <owner>/<repo> --json visibility,owner,url` shows `PRIVATE` and the right owner
