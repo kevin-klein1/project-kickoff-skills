@@ -1,6 +1,6 @@
 # <Project name>: project context
 
-Set up with `/kickoff:project-setup` on <YYYY-MM-DD>.
+Set up with `/kickoff:linear-setup` on <YYYY-MM-DD>.
 
 ## Linear is the source of truth
 

@@ -1,6 +1,7 @@
 {
   "name": "kickoff",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Start new client projects: Linear project setup (any stack), then repo setup for Sanity + Next.js.",
-  "author": { "name": "Kevin Klein" }
+  "author": { "name": "Kevin Klein" },
+  "license": "MIT"
 }

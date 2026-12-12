@@ -1,6 +1,6 @@
 ---
 name: sanity-next-setup
-description: Set up the repo for a new Sanity + Next.js project from your Sanity + Next.js template. Copies the template, creates a private GitHub repo, creates or connects the Sanity project with the Sanity CLI, fills the env files, deploys the Studio, and checks that everything runs locally. Use after /kickoff:project-setup when the stack is Sanity + Next.js, or when the user asks to set up, scaffold or start a new Sanity/Next.js site repo. It doesn't build frontend features or set up hosting (that's a separate deploy step).
+description: Set up the repo for a new Sanity + Next.js project from your Sanity + Next.js template. Copies the template, creates a private GitHub repo, creates or connects the Sanity project with the Sanity CLI, fills the env files, deploys the Studio, and checks that everything runs locally. Use after /kickoff:linear-setup when the stack is Sanity + Next.js, or when the user asks to set up, scaffold or start a new Sanity/Next.js site repo. It doesn't build frontend features or set up hosting (that's a separate deploy step).
 argument-hint: "[repo name]"
 ---
 
@@ -10,7 +10,7 @@ Goal: a private GitHub repo, made from the current template, connected to its ow
 
 ## Settings
 
-Personal details (owners and their GitHub, Linear and Sanity accounts, template locations) live in `~/.claude/kickoff/config.md`, not in this skill. Read it first. If it's missing, ask the user for the details and write it, following [settings-example.md](../project-setup/settings-example.md). When the user gives a value it says "ask" for, record it there.
+Personal details (owners and their GitHub, Linear and Sanity accounts, template locations) live in `~/.claude/kickoff/config.md`, not in this skill. Read it first. If it's missing, ask the user for the details and write it, following [settings-example.md](../linear-setup/settings-example.md). When the user gives a value it says "ask" for, record it there.
 
 Template: the `sanity-next` entry in the settings file (a local clone and its remote). The skill copies the local clone after updating it, so the template doesn't need to be a GitHub template repo.
 
@@ -50,7 +50,7 @@ rsync -a --exclude .git --exclude node_modules --exclude .turbo --exclude .DS_St
   "<template>/" "<project folder>/"
 ```
 
-Don't overwrite an existing `PROJECT.md` or `CLAUDE.md`. If the project folder already has a `CLAUDE.md` (from project-setup), merge: keep the template's `@AGENTS.md` line and add `@PROJECT.md`.
+Don't overwrite an existing `PROJECT.md` or `CLAUDE.md`. If the project folder already has a `CLAUDE.md` (from linear-setup), merge: keep the template's `@AGENTS.md` line and add `@PROJECT.md`.
 
 ## 3. Make it the project's own (names only)
 

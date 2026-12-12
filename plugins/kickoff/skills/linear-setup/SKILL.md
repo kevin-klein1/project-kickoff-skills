@@ -1,10 +1,10 @@
 ---
-name: project-setup
+name: linear-setup
 description: Set up project management for a new client project in Linear. Reads the Statement of Work, contract, meeting notes and call transcripts, asks what's missing, then creates the Linear project, milestones and issues and writes a PROJECT.md context file. Use when starting a new project, kicking off with a client, or when the user mentions a new client or a signed SOW. Works for any tech stack (Sanity/Next.js, Kirby/PHP, other).
 argument-hint: "[client or project name]"
 ---
 
-# Project setup (Linear)
+# Linear setup
 
 Goal: turn the contract and notes into a Linear project the team can work from, and leave a `PROJECT.md` so later sessions know what was decided.
 
