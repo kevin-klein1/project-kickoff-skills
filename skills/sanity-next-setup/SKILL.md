@@ -50,11 +50,16 @@ Suggest defaults from PROJECT.md and confirm them:
 
 ```bash
 rsync -a --exclude .git --exclude node_modules --exclude .turbo --exclude .DS_Store \
-  --exclude '.env' --exclude '.env.*' --include '.env.example' \
+  --exclude .next --exclude .sanity --exclude dist \
+  --include '.env.example' --exclude '.env' --exclude '.env.*' \
+  --exclude /CLAUDE.md --exclude /PROJECT.md \
   "<template>/" "<project folder>/"
 ```
 
-Don't overwrite an existing `PROJECT.md` or `CLAUDE.md`. If the project folder already has a `CLAUDE.md` (from linear-setup), merge: keep the template's `@AGENTS.md` line and add `@PROJECT.md`.
+- `.next`, `.sanity` and `dist` are build caches from running the template locally. They're tied to the template's folder, and a copied Turbopack cache in `.next` made `next dev` spawn dozens of workers and freeze the machine. Never copy them.
+- rsync uses the first rule that matches, so `--include '.env.example'` has to come before the `.env.*` exclude.
+
+Don't overwrite an existing `PROJECT.md` or `CLAUDE.md` (the command above skips the template's root copies). If the project folder already has a `CLAUDE.md` (from linear-setup), merge: keep the template's `@AGENTS.md` line and add `@PROJECT.md`.
 
 ## 3. Make it the project's own (names only)
 
