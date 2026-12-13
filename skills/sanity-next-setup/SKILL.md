@@ -8,6 +8,21 @@ argument-hint: "[repo name]"
 
 Goal: a private GitHub repo, made from the current template, connected to its own Sanity project, running locally, with the Studio deployed. **No frontend features**: stop once the template runs against the new project.
 
+## Start by greeting the user
+
+Before anything else, greet the user and say in one or two sentences what this skill does, then outline the steps. For example:
+
+> Hi! Let's set up the repo for **<client>**. I'll copy your Sanity + Next.js template into a new private GitHub repo, connect it to its own Sanity project, deploy the Studio, and check that it all runs locally. No frontend features yet.
+>
+> Here's the plan:
+> 1. Check your tools and update the template
+> 2. Confirm the folder, repo, Sanity project and Studio names
+> 3. Copy the template and create the GitHub repo
+> 4. Create or connect the Sanity project and fill the env files
+> 5. Deploy the Studio and run it locally
+
+Then go on to the preflight checks (step 0).
+
 ## Settings
 
 Personal details (owners and their GitHub, Linear and Sanity accounts, template locations) live in `~/.claude/kickoff/config.md`, not in this skill. Read it first. If it's missing, ask the user for the details and write it, following [settings-example.md](../linear-setup/settings-example.md). When the user gives a value it says "ask" for, record it there.

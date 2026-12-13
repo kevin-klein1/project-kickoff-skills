@@ -10,6 +10,21 @@ Goal: turn the contract and notes into a Linear project the team can work from, 
 
 This skill does **not** create the repo or write code. When it finishes, hand off to the repo setup skill for the stack.
 
+## Start by greeting the user
+
+Before anything else, greet the user and say in one or two sentences what this skill does, then outline the steps. For example:
+
+> Hi! Let's set up **<client>** in Linear. I'll read your Statement of Work and notes, ask about anything they leave open, then create the Linear project, milestones and issues, and write a `PROJECT.md` for later sessions.
+>
+> Here's the plan:
+> 1. Confirm who it's for and the Linear workspace
+> 2. Gather the SOW and any notes
+> 3. Ask what the documents don't answer
+> 4. Show you the full plan for approval
+> 5. Create it in Linear and write `PROJECT.md`
+
+Then ask who the project is for (step 1) in the same message.
+
 ## Settings
 
 Personal details (owners and their GitHub, Linear and Sanity accounts, template locations) live in `~/.claude/kickoff/config.md`, not in this skill. Read it first. If it's missing, ask the user for the details and write it, following [settings-example.md](settings-example.md). When the user gives a value it says "ask" for, record it there.
@@ -18,7 +33,21 @@ Personal details (owners and their GitHub, Linear and Sanity accounts, template 
 
 Look for `PROJECT.md` in the current folder. If it exists, this project was already set up: read it, tell the user what's there, and ask whether to update it or stop. Don't create a second Linear project.
 
-## 1. Gather the source material
+## 1. Confirm the owner and the Linear workspace
+
+Do this before asking for any documents, so a wrong workspace costs the user nothing.
+
+1. Ask who the project is for, offering the owners from the settings file with the default owner first.
+2. Find the Linear connections in this session: every MCP server that has Linear's tools (`get_workspace`, `list_teams`, `save_project`). There may be the single claude.ai Linear connector, or one connection per workspace that the user added to Claude Code. If there are none, stop: the user needs to connect Linear (see "Several Linear workspaces" in the plugin README) and start a new session.
+3. Pick the connection for the owner:
+   - If the owner has a `Linear connection` in the settings file, use that server's tools.
+   - Otherwise call `get_workspace` on each connection and use the one whose workspace matches the owner's `Linear workspace`. If the owner has no workspace recorded, show the user what each connection is signed in to and ask. Record the choice (connection and workspace) under the owner in the settings file.
+4. Call `get_workspace` on the chosen connection and check it matches the owner. If no connection is signed in to the right workspace, stop and tell the user their two options:
+   - **Reconnect:** sign the existing connector in to the right workspace (Settings → Connectors in Claude), start a new session and run the skill again.
+   - **Add a connection per workspace**, so this doesn't happen again: see "Several Linear workspaces" in the plugin README. Then record its name as the owner's `Linear connection` in the settings file.
+5. Use only that connection's tools for the rest of this skill. Call `whoami` and `list_teams` on it and confirm the team the project goes in.
+
+## 2. Gather the source material
 
 Ask the user for:
 - **The Statement of Work** (the main source: features, deliverables, phases, dates). Ask for it explicitly. If there is none, say the plan will be weaker and continue from what they give you.
@@ -27,13 +56,6 @@ Ask the user for:
 Read everything they give you before asking any questions. Use the pdf/docx skills for those formats.
 
 Keep the documents where the user put them. **Never copy the SOW or contract into the project folder**: it has pricing and terms, and the folder will become a git repo.
-
-## 2. Confirm the Linear workspace and owner
-
-1. If the Linear tools aren't available, stop: the user needs to connect the Linear connector in Claude (Settings → Connectors) and start a new session. Otherwise call Linear `whoami` and `get_workspace` to see which workspace the connector is signed in to, then `list_teams`.
-2. Ask who the project is for, offering the owners from the settings file with the default owner first.
-3. If the connected workspace doesn't match the owner, stop. The Linear connector is signed in to one workspace at a time, so the user has to reconnect it to the right workspace (Settings → Connectors in Claude) and run the skill again.
-4. Confirm the team the project goes in.
 
 ## 3. Ask only what the documents don't answer
 
